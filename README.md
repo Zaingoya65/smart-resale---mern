@@ -269,15 +269,9 @@ This project is licensed under the ISC License.
 
 **Zain Ul Abideen**
 
-- GitHub: [@yourusername](https://github.com/yourusername)
-- LinkedIn: [Your LinkedIn Profile](https://linkedin.com/in/yourprofile)
+- GitHub: [Zaingoya65](https://github.com/Zaingoya65)
+- LinkedIn: [Zain Ul Abideen](https://linkedin.com/in/zainulabideen65)
 
-## 🙏 Acknowledgments
-
-- Machine Learning algorithms powered by [mljs](https://github.com/mljs)
-- Icons by [Lucide](https://lucide.dev)
-- Image hosting by [Cloudinary](https://cloudinary.com)
-- Built with [React](https://reactjs.org) and [Express](https://expressjs.com)
 
 ---
 
