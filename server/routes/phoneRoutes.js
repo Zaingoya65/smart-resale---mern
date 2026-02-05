@@ -71,7 +71,9 @@ router.post("/predict", upload.single("image"), async (req, res) => {
 
   } catch (error) {
     console.error("Prediction error:", error);
-    res.status(500).json({ success: false, message: "Prediction failed" });
+    console.error("Error stack:", error.stack);
+    console.error("Error message:", error.message);
+    res.status(500).json({ success: false, message: "Prediction failed", error: error.message });
   }
 });
 

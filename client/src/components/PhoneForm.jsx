@@ -405,10 +405,7 @@ const PhoneForm = () => {
             </div>
           </div>
 
-          <div style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
-            <button className="btn" style={{ background: '#34D399', color: '#064E3B' }}>Save Estimate</button>
-            <button className="btn btn-secondary">Share Result</button>
-          </div>
+          
         </div>
       )}
     </div>
