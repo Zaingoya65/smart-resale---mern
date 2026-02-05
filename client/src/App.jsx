@@ -1,94 +1,100 @@
-// App.jsx or Layout.jsx
 import React from 'react';
-import { Phone, TrendingUp, Shield, Clock } from 'lucide-react';
+import { Phone, TrendingUp, Shield, Clock, Check } from 'lucide-react';
 import PhoneForm from './components/PhoneForm.jsx';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import FeatureCard from './components/FeatureCard.jsx';
 import HowItWorks from './components/HowItWorks.jsx';
-import Testimonials from './components/Testimonials.jsx';
+import './App.css';
 
 const App = () => {
   const features = [
     {
-      icon: <TrendingUp className="h-8 w-8" />,
+      icon: <TrendingUp size={32} color="var(--secondary-light)" />,
       title: "AI-Powered Predictions",
-      description: "Advanced machine learning algorithms for accurate price estimation"
+      description: "Advanced machine learning algorithms for accurate price estimation."
     },
     {
-      icon: <Shield className="h-8 w-8" />,
+      icon: <Shield size={32} color="var(--secondary-light)" />,
       title: "Trusted Results",
-      description: "Backed by market data and real transaction analysis"
+      description: "Backed by market data and real transaction analysis."
     },
     {
-      icon: <Clock className="h-8 w-8" />,
+      icon: <Clock size={32} color="var(--secondary-light)" />,
       title: "Instant Estimates",
-      description: "Get your phone's resale value in seconds"
+      description: "Get your phone's resale value in seconds."
     }
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100">
+    <div className="app-wrapper">
+      {/* Background Blobs */}
+      <div className="bg-blobs">
+        <div className="blob blob-1"></div>
+        <div className="blob blob-2"></div>
+      </div>
+
       <Header />
       
       {/* Hero Section */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Know Your Phone's
-              <span className="text-blue-600"> True Value</span>
+      <section className="hero-section">
+        <div className="container">
+          <div className="animate-fade-in">
+            <h1 className="hero-title">
+              Know Your Phone's<br />
+              <span className="gradient-text">True Value</span>
             </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Get accurate resale price predictions for your smartphone using AI-powered analysis
+            <p className="hero-subtitle">
+              Get accurate resale price predictions for your smartphone using our advanced AI-powered analysis engine.
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-8 items-start">
-
-             {/* Features */}
-            <div className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-6">
+          <div className="hero-content-grid">
+            {/* Left Column: Features */}
+            <div className="features-column animate-fade-in" style={{ animationDelay: '0.2s' }}>
+              <div className="features-grid">
                 {features.map((feature, index) => (
                   <FeatureCard key={index} {...feature} />
                 ))}
               </div>
               
-              <div className="bg-white rounded-2xl shadow-lg p-6">
-                <h3 className="text-xl font-bold text-gray-800 mb-4">Why Choose SmartResale?</h3>
-                <ul className="space-y-3">
-                  <li className="flex items-start gap-2">
-                    <div className="h-2 w-2 bg-blue-600 rounded-full mt-2"></div>
-                    <span className="text-gray-600">✓ Market data from thousands of transactions</span>
+              <div className="glass-panel" style={{ padding: '32px', marginTop: '32px', textAlign: 'left' }}>
+                <h3 style={{ fontSize: '1.5rem', marginBottom: '16px', fontWeight: 'bold' }}>Why Choose SmartResale?</h3>
+                <ul className="trust-badge-list">
+                  <li className="trust-badge-item">
+                    <div className="check-icon"><Check size={14} /></div>
+                    <span>Market data from thousands of transactions</span>
                   </li>
-                  <li className="flex items-start gap-2">
-                    <div className="h-2 w-2 bg-blue-600 rounded-full mt-2"></div>
-                    <span className="text-gray-600">✓ Image analysis for condition assessment</span>
+                  <li className="trust-badge-item">
+                    <div className="check-icon"><Check size={14} /></div>
+                    <span>Image analysis for condition assessment</span>
                   </li>
-                  <li className="flex items-start gap-2">
-                    <div className="h-2 w-2 bg-blue-600 rounded-full mt-2"></div>
-                    <span className="text-gray-600">✓ Regular algorithm updates for accuracy</span>
+                  <li className="trust-badge-item">
+                    <div className="check-icon"><Check size={14} /></div>
+                    <span>Regular algorithm updates for accuracy</span>
                   </li>
                 </ul>
               </div>
             </div>
 
-            {/* Form Section */}
-            <div className="bg-white rounded-2xl shadow-xl p-6">
-              <div className="flex items-center gap-3 mb-6">
-                <Phone className="h-8 w-8 text-blue-600" />
-                <h2 className="text-2xl font-bold text-gray-800">Phone Details</h2>
+            {/* Right Column: Form */}
+            <div className="form-column animate-fade-in" style={{ animationDelay: '0.4s' }}>
+              <div className="glass-panel" style={{ padding: '32px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
+                  <div style={{ background: 'var(--primary)', padding: '12px', borderRadius: '12px' }}>
+                    <Phone size={24} color="white" />
+                  </div>
+                  <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>Phone Details</h2>
+                </div>
+                <PhoneForm />
               </div>
-              <PhoneForm />
             </div>
-
-           
           </div>
         </div>
       </section>
 
       <HowItWorks />
-      <Testimonials />
+     
       <Footer />
     </div>
   );

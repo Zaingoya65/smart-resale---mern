@@ -5,58 +5,98 @@ import { Upload, Cpu, TrendingUp, CheckCircle } from 'lucide-react';
 const HowItWorks = () => {
   const steps = [
     {
-      icon: <Upload className="h-6 w-6" />,
+      icon: <Upload size={24} color="var(--primary)" />,
       title: "Enter Details",
-      description: "Provide your phone specifications and upload a photo"
+      description: "Provide your phone specifications and upload a photo."
     },
     {
-      icon: <Cpu className="h-6 w-6" />,
+      icon: <Cpu size={24} color="var(--primary)" />,
       title: "AI Analysis",
-      description: "Our algorithm analyzes market data and image features"
+      description: "Our algorithm analyzes market data and image features."
     },
     {
-      icon: <TrendingUp className="h-6 w-6" />,
+      icon: <TrendingUp size={24} color="var(--primary)" />,
       title: "Price Prediction",
-      description: "Get accurate resale price based on current market trends"
+      description: "Get accurate resale price based on current market trends."
     },
     {
-      icon: <CheckCircle className="h-6 w-6" />,
+      icon: <CheckCircle size={24} color="var(--primary)" />,
       title: "Get Results",
-      description: "Receive instant estimate with market insights"
+      description: "Receive instant estimate with market insights."
     }
   ];
 
+  const sectionStyle = {
+    padding: '100px 0',
+    background: 'linear-gradient(to bottom, transparent, rgba(0,0,0,0.2))',
+    position: 'relative'
+  };
+
+  const stepCardStyle = {
+    background: 'var(--bg-card)',
+    padding: '32px',
+    borderRadius: '24px',
+    textAlign: 'center',
+    border: 'var(--border-glass)',
+    position: 'relative',
+    height: '100%'
+  };
+
+  const numberBadge = {
+    position: 'absolute',
+    top: '-16px',
+    left: '50%',
+    transform: 'translateX(-50%)',
+    width: '32px',
+    height: '32px',
+    background: 'var(--gradient-main)',
+    borderRadius: '50%',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    fontWeight: 'bold',
+    color: 'white',
+    fontSize: '0.9rem',
+    boxShadow: '0 4px 10px rgba(79, 70, 229, 0.4)'
+  };
+
   return (
-    <section id="how-it-works" className="py-16 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+    <section id="how-it-works" style={sectionStyle}>
+      <div className="container">
+        <div style={{ textAlign: 'center', marginBottom: '80px' }}>
+          <h2 style={{ fontSize: '2.5rem', fontWeight: 800, marginBottom: '16px' }}>
             How It Works
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p style={{ fontSize: '1.2rem', color: 'var(--text-muted)' }}>
             Get your phone's resale value in four simple steps
           </p>
         </div>
 
-        <div className="relative">
-          <div className="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-500/20 to-blue-500/20 -translate-y-1/2"></div>
-          
-          <div className="grid md:grid-cols-4 gap-8 relative">
-            {steps.map((step, index) => (
-              <div key={index} className="relative">
-                <div className="bg-white rounded-2xl shadow-lg p-6 text-center">
-                  <div className="inline-flex items-center justify-center h-14 w-14 rounded-full bg-blue-100 text-blue-600 mb-4">
-                    {step.icon}
-                  </div>
-                  <div className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-blue-600 text-white font-bold mb-2">
-                    {index + 1}
-                  </div>
-                  <h3 className="text-lg font-bold text-gray-800 mb-2">{step.title}</h3>
-                  <p className="text-gray-600">{step.description}</p>
-                </div>
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+          gap: '32px',
+          position: 'relative'
+        }}>
+          {steps.map((step, index) => (
+            <div key={index} style={stepCardStyle}>
+              <div style={numberBadge}>{index + 1}</div>
+              <div style={{
+                width: '64px',
+                height: '64px',
+                background: 'rgba(79, 70, 229, 0.1)',
+                borderRadius: '50%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                margin: '16px auto 24px'
+              }}>
+                {step.icon}
               </div>
-            ))}
-          </div>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '12px' }}>{step.title}</h3>
+              <p style={{ color: 'var(--text-muted)' }}>{step.description}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

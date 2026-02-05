@@ -1,71 +1,133 @@
 // Header.jsx
 import React, { useState } from 'react';
-import { Menu, X, Phone, User } from 'lucide-react';
+import { Menu, X, Phone } from 'lucide-react';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const navItems = [
-    { label: 'How It Works', href: '#how-it-works' },
-    { label: 'About', href: '#' },
-  ];
+  
+
+  const headerStyle = {
+    position: 'sticky',
+    top: 0,
+    zIndex: 100,
+    background: 'rgba(15, 23, 42, 0.6)',
+    backdropFilter: 'blur(16px)',
+    borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
+    height: 'var(--header-height, 80px)', // Fallback if variable missing
+    display: 'flex',
+    alignItems: 'center',
+    transition: 'all 0.3s ease'
+  };
+
+  const logoStyle = {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '12px',
+    cursor: 'pointer'
+  };
+
+  const navLinkStyle = {
+    color: 'var(--text-muted, #94a3b8)',
+    fontWeight: 500,
+    fontSize: '0.95rem',
+    position: 'relative',
+    padding: '8px 16px',
+    borderRadius: '50px',
+    textDecoration: 'none',
+    transition: 'all 0.3s ease'
+  };
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <div className="flex items-center gap-2">
-            <div className="h-10 w-10 bg-blue-600 rounded-lg flex items-center justify-center">
-              <Phone className="h-6 w-6 text-white" />
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold text-gray-900">SmartResale</h1>
-              <p className="text-xs text-gray-500 -mt-1">AI Price Predictor</p>
-            </div>
-          </div>
+    <header style={headerStyle}>
+      <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
+        {/* Logo */}
+        <div style={logoStyle}>
+          <div style={{
+            height: '42px',
+            width: '42px',
+            background: 'linear-gradient(135deg, #6366f1 0%, #a855f7 100%)', // Fallback for var(--gradient-main)
+            borderRadius: '12px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            boxShadow: '0 0 20px rgba(79, 70, 229, 0.4)',
+            border: '1px solid rgba(255,255,255,0.2)'
+          }}>
+            <Phone size={20} color="white" fill="white" />
+          </div>
+          <div>
+            <h1 style={{ fontSize: '1.4rem', fontWeight: 800, letterSpacing: '-0.03em', color: 'white', margin: 0 }}>
+              Smart<span style={{ color: '#a855f7' }}>Resale</span>
+            </h1>
+          </div>
+        </div>
+
+        {/* Desktop Navigation */}
+        <nav className="desktop-nav" style={{
+          background: 'rgba(255,255,255,0.03)',
+          padding: '4px', // Reduced padding
+          borderRadius: '50px',
+          border: '1px solid rgba(255,255,255,0.05)',
+          display: 'flex',
+          gap: '4px'
+        }}>
+         
+        </nav>
+
+        {/* Status/User Action (Minimal) */}
+        <div className="desktop-actions" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#10B981', fontSize: '0.9rem', fontWeight: 500 }}>
+            <span style={{ width: '8px', height: '8px', background: '#10B981', borderRadius: '50%', boxShadow: '0 0 10px #10B981' }}></span>
+            System Live
+          </div>
+        </div>
+
+        {/* Mobile Toggle */}
+        <style>{`
+          @media (max-width: 768px) {
+            .desktop-nav, .desktop-actions { display: none !important; }
+            .mobile-toggle { display: block !important; }
+          }
+          @media (min-width: 769px) {
+            .mobile-toggle { display: none !important; }
+          }
+        `}</style>
+
+        <button
+          className="mobile-toggle"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          style={{ background: 'transparent', color: 'white', border: 'none', cursor: 'pointer' }}
+        >
+          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+
+        {/* Mobile Navigation */}
+        {isMenuOpen && (
+          <div style={{
+            position: 'absolute',
+            top: '100%',
+            left: 0,
+            width: '100%',
+            background: '#0f172a', // Fallback
+            borderBottom: '1px solid rgba(255,255,255,0.1)',
+            padding: '24px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '16px',
+            zIndex: 99
+          }}>
             {navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
-                className="text-gray-700 hover:text-blue-600 font-medium transition-colors"
+                style={{ ...navLinkStyle, fontSize: '1.1rem', padding: '12px 0', width: '100%', display: 'block' }}
+                onClick={() => setIsMenuOpen(false)}
               >
                 {item.label}
               </a>
             ))}
-           
-          </nav>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
-        </div>
-
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <div className="md:hidden py-4 border-t">
-            <div className="flex flex-col gap-4">
-              {navItems.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="text-gray-700 hover:text-blue-600 font-medium py-2"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
-              ))}
-              <button className="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
-                Predict Now
-              </button>
-            </div>
           </div>
         )}
       </div>
